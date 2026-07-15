@@ -1,5 +1,6 @@
 import { Types } from "mongoose";
-import { Readable } from "stream";
+import { Readable } from "node:stream";
+import type { Request } from "express";
 import { DocumentFile } from "../models/Document.js";
 import { Application } from "../models/Application.js";
 import { getGridFSBucket } from "../config/db.js";
@@ -7,9 +8,11 @@ import { AppError } from "../utils/AppError.js";
 import { logActivity } from "./activity.service.js";
 import type { DocumentType } from "../utils/enums.js";
 
+type UploadedFile = NonNullable<Request["file"]>;
+
 export async function uploadDocument(
   applicationId: string,
-  file: Express.Multer.File,
+  file: UploadedFile,
   type: DocumentType
 ) {
   if (!Types.ObjectId.isValid(applicationId)) {

@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { pipeline } from "node:stream/promises";
 import { asyncHandler } from "../middleware/errorHandler.js";
 import * as documentService from "../services/document.service.js";
 import { AppError } from "../utils/AppError.js";
@@ -31,7 +32,7 @@ export const download = asyncHandler(async (req: Request, res: Response) => {
     `attachment; filename="${encodeURIComponent(doc.originalName)}"`
   );
   res.setHeader("Content-Type", doc.mimeType);
-  downloadStream.pipe(res);
+  await pipeline(downloadStream, res);
 });
 
 export const remove = asyncHandler(async (req: Request, res: Response) => {

@@ -58,6 +58,22 @@ App runs at `http://localhost:5173`. In dev, Vite proxies `/api` to the backend.
 
 When frontend and backend are on **different domains**, also set backend `CLIENT_URL` to your frontend origin (CORS), and build the frontend with the production `VITE_API_URL` baked in (`npm run build`).
 
+## Deploy (Render)
+
+### Backend (Web Service)
+
+- **Root Directory:** `backend`
+- **Build Command:** `npm install && npm run build`
+- **Start Command:** `npm start`
+- **Env vars:** `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL` (your frontend URL), `NODE_ENV=production`
+
+### Frontend (Static Site)
+
+- **Root Directory:** `frontend`
+- **Build Command:** `npm install && npm run build`
+- **Publish Directory:** `dist`
+- **Env vars:** `VITE_API_URL=https://your-backend.onrender.com/api`
+
 ## Auth
 
 1. Open `http://localhost:5173/register` and create your account

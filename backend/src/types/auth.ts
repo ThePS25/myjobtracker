@@ -6,6 +6,12 @@ export interface AuthUser {
   name: string;
 }
 
-export interface AuthenticatedRequest extends Request {
-  user?: AuthUser;
+declare global {
+  namespace Express {
+    interface Request {
+      user?: AuthUser;
+    }
+  }
 }
+
+export type AuthenticatedRequest = Request;
