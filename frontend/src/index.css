@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: "Manrope", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #f6f5f1;
+  --foreground: #141413;
+  --card: #fffcf7;
+  --card-foreground: #141413;
+  --popover: #fffcf7;
+  --popover-foreground: #141413;
+  --primary: #1a1a18;
+  --primary-foreground: #f6f5f1;
+  --secondary: #ebe8e0;
+  --secondary-foreground: #1a1a18;
+  --muted: #ebe8e0;
+  --muted-foreground: #6b6860;
+  --accent: #4f5ddb;
+  --accent-foreground: #f4f5ff;
+  --destructive: #c23b2e;
+  --border: #e2ddd3;
+  --input: #e2ddd3;
+  --ring: #4f5ddb;
+}
+
+.dark {
+  --background: #0e0e0c;
+  --foreground: #eceae4;
+  --card: #161614;
+  --card-foreground: #eceae4;
+  --popover: #161614;
+  --popover-foreground: #eceae4;
+  --primary: #eceae4;
+  --primary-foreground: #0e0e0c;
+  --secondary: #22221e;
+  --secondary-foreground: #eceae4;
+  --muted: #22221e;
+  --muted-foreground: #9a968c;
+  --accent: #818cf8;
+  --accent-foreground: #0f1228;
+  --destructive: #e86a5c;
+  --border: #2a2a26;
+  --input: #2a2a26;
+  --ring: #818cf8;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-height: 100vh;
+    background-image:
+      linear-gradient(180deg, color-mix(in oklab, var(--background) 92%, #4f5ddb) 0%, var(--background) 28%),
+      radial-gradient(ellipse 70% 45% at 0% 0%, color-mix(in oklab, #4f5ddb 12%, transparent), transparent);
+  }
+
+  .dark body {
+    background-image:
+      linear-gradient(180deg, color-mix(in oklab, var(--background) 85%, #818cf8) 0%, var(--background) 32%),
+      radial-gradient(ellipse 70% 45% at 0% 0%, color-mix(in oklab, #818cf8 10%, transparent), transparent);
+  }
+}
+
+.auth-hero {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 20%, rgba(79, 93, 219, 0.4), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 90% 80%, rgba(255, 255, 255, 0.08), transparent 50%),
+    linear-gradient(160deg, #161a3d 0%, #0d0f1c 45%, #141413 100%);
+}
+
+.stat-tile {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-tile:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--accent) 40%, var(--border));
+  box-shadow: 0 8px 24px -16px rgba(20, 20, 19, 0.35);
+}
+
+.stat-tile::after {
+  content: "";
+  position: absolute;
+  inset: auto -20% -40% auto;
+  width: 90px;
+  height: 90px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--accent) 10%, transparent);
+  pointer-events: none;
+}
+
+.surface-panel {
+  @apply rounded-xl border border-border bg-card/80 backdrop-blur-sm;
+}
+
+.nav-active {
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
+  color: var(--foreground);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
